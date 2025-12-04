@@ -1,0 +1,354 @@
+/* iOS Design System - Переиспользуемые стили */
+
+/* Цвета iOS */
+:root {
+  --ios-blue: #007AFF;
+  --ios-blue-dark: #0051D5;
+  --ios-red: #FF3B30;
+  --ios-red-dark: #D70015;
+  --ios-green: #34C759;
+  --ios-orange: #FF9500;
+  --ios-gray: #8E8E93;
+  --ios-gray-light: #C7C7CC;
+  --ios-gray-lighter: #E5E5EA;
+  --ios-background: #F2F2F7;
+  --ios-white: #FFFFFF;
+  --ios-black: #000000;
+  --ios-separator: rgba(0, 0, 0, 0.1);
+}
+
+/* Базовые стили страниц */
+.ios-page {
+  min-height: 100vh;
+  background: var(--ios-background);
+}
+
+.ios-header {
+  background: var(--ios-white);
+  padding: 1rem 1.5rem;
+  border-bottom: 0.5px solid var(--ios-separator);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.ios-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ios-black);
+}
+
+.ios-header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ios-content {
+  padding: 1rem;
+  padding-bottom: 2rem;
+}
+
+/* Карточки iOS */
+.ios-card {
+  background: var(--ios-white);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 0.75rem;
+  transition: all 0.2s;
+}
+
+.ios-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.ios-card:active {
+  transform: translateY(0);
+  background: #f9f9f9;
+}
+
+.ios-card-clickable {
+  cursor: pointer;
+}
+
+/* Кнопки iOS */
+.ios-button {
+  padding: 0.875rem 1.5rem;
+  border-radius: 12px;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.ios-button-primary {
+  background: var(--ios-blue);
+  color: var(--ios-white);
+  box-shadow: 0 2px 8px rgba(0, 122, 255, 0.3);
+}
+
+.ios-button-primary:hover {
+  background: var(--ios-blue-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.4);
+}
+
+.ios-button-primary:active {
+  transform: translateY(0);
+}
+
+.ios-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.ios-button:disabled:hover {
+  transform: none !important;
+}
+
+.ios-button-secondary {
+  background: var(--ios-gray-lighter);
+  color: var(--ios-black);
+}
+
+.ios-button-secondary:hover {
+  background: var(--ios-gray-light);
+}
+
+.ios-button-danger {
+  background: var(--ios-red);
+  color: var(--ios-white);
+}
+
+.ios-button-danger:hover {
+  background: var(--ios-red-dark);
+}
+
+.ios-button-fab {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 2rem);
+  max-width: 400px;
+  padding: 1rem;
+  border-radius: 14px;
+  z-index: 10;
+}
+
+.ios-button-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+/* Текстовые стили */
+.ios-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--ios-black);
+  margin: 0 0 0.5rem 0;
+}
+
+.ios-subtitle {
+  font-size: 0.875rem;
+  color: var(--ios-gray);
+  margin: 0;
+}
+
+.ios-text {
+  font-size: 1rem;
+  color: var(--ios-black);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.ios-text-secondary {
+  font-size: 0.875rem;
+  color: var(--ios-gray);
+}
+
+/* Пустое состояние */
+.ios-empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--ios-gray);
+}
+
+.ios-empty-state p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+}
+
+.ios-empty-state-subtitle {
+  font-size: 0.875rem !important;
+}
+
+/* Разделители */
+.ios-separator {
+  height: 0.5px;
+  background: var(--ios-separator);
+  margin: 1rem 0;
+}
+
+/* Списки */
+.ios-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ios-list-item {
+  background: var(--ios-white);
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.ios-list-item-content {
+  flex: 1;
+}
+
+.ios-list-item-arrow {
+  font-size: 1.5rem;
+  color: var(--ios-gray-light);
+  font-weight: 300;
+}
+
+/* Формы */
+.ios-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.ios-form-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ios-black);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ios-form-input,
+.ios-form-select,
+.ios-form-textarea {
+  padding: 0.875rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: var(--ios-gray-lighter);
+  color: var(--ios-black);
+  transition: all 0.2s;
+}
+
+.ios-form-input:focus,
+.ios-form-select:focus,
+.ios-form-textarea:focus {
+  outline: none;
+  background: var(--ios-white);
+  box-shadow: 0 0 0 2px var(--ios-blue);
+}
+
+.ios-form-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Метрики (для подходов) */
+.ios-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 1rem;
+}
+
+.ios-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ios-metric-label {
+  font-size: 0.75rem;
+  color: var(--ios-gray);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ios-metric-value {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--ios-black);
+}
+
+/* Бейджи */
+.ios-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--ios-gray-lighter);
+  color: var(--ios-black);
+}
+
+.ios-badge-primary {
+  background: rgba(0, 122, 255, 0.1);
+  color: var(--ios-blue);
+}
+
+/* Вертикальные поля для сетов */
+.set-fields-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .ios-header {
+    padding: 1rem;
+  }
+
+  .ios-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .ios-content {
+    padding: 0.75rem;
+  }
+
+  .ios-button-fab {
+    bottom: 1rem;
+    width: calc(100% - 1.5rem);
+  }
+
+  .ios-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+

@@ -1,0 +1,131 @@
+.add-exercise-to-training {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.add-exercise-to-training .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.add-exercise-to-training .form-group label {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.add-exercise-to-training .form-group select,
+.add-exercise-to-training .form-group input {
+  padding: 0.75rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.3s ease;
+}
+
+.add-exercise-to-training .form-group select:focus,
+.add-exercise-to-training .form-group input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.selected-exercise-info {
+  background: #f0f7ff;
+  padding: 1rem;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+}
+
+.selected-exercise-info p {
+  margin: 0.5rem 0;
+  color: #555;
+}
+
+.exercise-type-hint {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.info-text {
+  color: #666;
+  font-style: italic;
+  text-align: center;
+  padding: 1rem;
+}
+
+.add-set-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.add-set-form h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.2rem;
+}
+
+.set-fields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.add-exercise-to-training .form-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.add-exercise-to-training .submit-button,
+.add-exercise-to-training .add-set-button {
+  flex: 1;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.add-exercise-to-training .submit-button:hover,
+.add-exercise-to-training .add-set-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(102, 126, 234, 0.3);
+}
+
+.add-exercise-to-training .submit-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.add-exercise-to-training .cancel-button {
+  flex: 1;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #666;
+  background: #e0e0e0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.add-exercise-to-training .cancel-button:hover {
+  background: #d0d0d0;
+}
+
+@media (max-width: 768px) {
+  .set-fields {
+    grid-template-columns: 1fr;
+  }
+}
+

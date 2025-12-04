@@ -1,0 +1,77 @@
+.training-form-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.training-form-modal .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.training-form-modal .form-group label {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.training-form-modal .form-group input {
+  padding: 0.75rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.3s ease;
+}
+
+.training-form-modal .form-group input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.training-form-modal .form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.training-form-modal .submit-button {
+  flex: 1;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.training-form-modal .submit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(102, 126, 234, 0.3);
+}
+
+.training-form-modal .submit-button:active {
+  transform: translateY(0);
+}
+
+.training-form-modal .cancel-button {
+  flex: 1;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #666;
+  background: #e0e0e0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.training-form-modal .cancel-button:hover {
+  background: #d0d0d0;
+}
+

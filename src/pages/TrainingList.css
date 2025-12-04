@@ -1,0 +1,153 @@
+.training-list-page {
+  min-height: 100vh;
+  background: #f2f2f7;
+}
+
+.training-list-header {
+  background: white;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.training-list-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #000;
+}
+
+.add-training-button {
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  background: #007AFF;
+  color: white;
+  border: none;
+  font-size: 1.5rem;
+  font-weight: 300;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 122, 255, 0.3);
+  transition: all 0.2s;
+}
+
+.add-training-button:hover {
+  background: #0051D5;
+  transform: scale(1.05);
+}
+
+.add-training-button:active {
+  transform: scale(0.95);
+}
+
+.training-list-content {
+  padding: 1rem;
+  padding-bottom: 2rem;
+}
+
+.trainings-list-ios {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.training-card {
+  background: white;
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.training-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.training-card:active {
+  transform: translateY(0);
+  background: #f9f9f9;
+}
+
+.training-card-content {
+  flex: 1;
+}
+
+.training-card-content h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #000;
+}
+
+.training-exercises-count {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #8E8E93;
+}
+
+.training-card-arrow {
+  font-size: 1.5rem;
+  color: #C7C7CC;
+  font-weight: 300;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #8E8E93;
+}
+
+.empty-state p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+}
+
+.empty-subtitle {
+  font-size: 0.875rem !important;
+}
+
+.error-message {
+  background: #FF3B30;
+  color: white;
+  padding: 1rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+
+.loading {
+  text-align: center;
+  padding: 2rem;
+  color: #8E8E93;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 768px) {
+  .training-list-header {
+    padding: 1rem;
+  }
+
+  .training-list-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .training-list-content {
+    padding: 0.75rem;
+  }
+}
+
