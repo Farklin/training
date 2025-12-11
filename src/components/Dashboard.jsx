@@ -390,6 +390,37 @@ function Dashboard() {
     return trainingDates.has(dateKey)
   }
 
+  // Получить тренировку по дате (возвращает последнюю тренировку в этот день)
+  const getTrainingByDate = (day, month, year) => {
+    const date = new Date(year, month, day)
+    const dateKey = date.toISOString().split('T')[0]
+    
+    // Находим все тренировки в этот день
+    const trainingsOnDate = trainings.filter(training => {
+      if (!training.date) return false
+      const trainingDate = new Date(training.date)
+      const trainingDateKey = trainingDate.toISOString().split('T')[0]
+      return trainingDateKey === dateKey
+    })
+    
+    if (trainingsOnDate.length === 0) return null
+    
+    // Возвращаем последнюю тренировку (самую свежую по времени создания или обновления)
+    return trainingsOnDate.sort((a, b) => {
+      const dateA = new Date(a.updatedAt || a.createdAt || a.date).getTime()
+      const dateB = new Date(b.updatedAt || b.createdAt || b.date).getTime()
+      return dateB - dateA
+    })[0]
+  }
+
+  // Обработчик клика на день календаря
+  const handleDayClick = (day, month, year) => {
+    const training = getTrainingByDate(day, month, year)
+    if (training) {
+      navigate(`/training/${training.id}`)
+    }
+  }
+
   const goToPreviousMonth = () => {
     setCalendarDate(new Date(calendarDate.getFullYear(), calendarDate.getMonth() - 1, 1))
   }
@@ -476,6 +507,12 @@ function Dashboard() {
                   } ${hasTraining ? 'dashboard-calendar-day-with-training' : ''} ${
                     isToday ? 'dashboard-calendar-day-today' : ''
                   }`}
+                  onClick={() => {
+                    if (hasTraining && isCurrentMonth) {
+                      handleDayClick(day, month, year)
+                    }
+                  }}
+                  style={hasTraining && isCurrentMonth ? { cursor: 'pointer' } : {}}
                 >
                   {day}
                 </div>

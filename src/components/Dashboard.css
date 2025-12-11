@@ -185,6 +185,7 @@
 
 .dashboard-calendar-day-with-training:hover {
   background-color: rgba(0, 122, 255, 0.8);
+  transform: scale(1.05);
 }
 
 .dashboard-calendar-day-today {
