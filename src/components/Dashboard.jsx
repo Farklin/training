@@ -18,6 +18,7 @@ import {
 } from 'recharts'
 import '../styles/ios.css'
 import './Dashboard.css'
+import { Link } from 'react-router-dom'
 
 
 function Dashboard() {
@@ -25,6 +26,7 @@ function Dashboard() {
   const { exercises, categories } = useAppSelector((state) => state.exercises)
   
   const [period, setPeriod] = useState('month') // 'week', 'month', '3months', 'year'
+  const [calendarDate, setCalendarDate] = useState(new Date()) // Текущий месяц календаря
 
   // Фильтрация тренировок по периоду
   const filteredTrainings = useMemo(() => {
@@ -311,6 +313,99 @@ function Dashboard() {
     }
   }, [filteredTrainings])
 
+  // Получаем все даты с тренировками для календаря
+  const trainingDates = useMemo(() => {
+    const datesSet = new Set()
+    trainings.forEach(training => {
+      if (training.date) {
+        const date = new Date(training.date)
+        const dateKey = date.toISOString().split('T')[0] // YYYY-MM-DD
+        datesSet.add(dateKey)
+      }
+    })
+    return datesSet
+  }, [trainings])
+
+  // Функции для работы с календарем
+  const getCalendarDays = useMemo(() => {
+    const year = calendarDate.getFullYear()
+    const month = calendarDate.getMonth()
+    
+    // Первый день месяца
+    const firstDay = new Date(year, month, 1)
+    const firstDayOfWeek = firstDay.getDay() // 0 - воскресенье, 1 - понедельник...
+    // В России неделя начинается с понедельника, поэтому корректируем
+    const adjustedFirstDay = firstDayOfWeek === 0 ? 6 : firstDayOfWeek - 1
+    
+    // Последний день месяца
+    const lastDay = new Date(year, month + 1, 0)
+    const daysInMonth = lastDay.getDate()
+    
+    // Дни предыдущего месяца
+    const prevMonth = new Date(year, month, 0)
+    const daysInPrevMonth = prevMonth.getDate()
+    
+    const days = []
+    
+    // Добавляем дни предыдущего месяца для заполнения первой недели
+    for (let i = adjustedFirstDay - 1; i >= 0; i--) {
+      const day = daysInPrevMonth - i
+      days.push({
+        day,
+        month: month - 1,
+        year: month === 0 ? year - 1 : year,
+        isCurrentMonth: false
+      })
+    }
+    
+    // Добавляем дни текущего месяца
+    for (let day = 1; day <= daysInMonth; day++) {
+      days.push({
+        day,
+        month,
+        year,
+        isCurrentMonth: true
+      })
+    }
+    
+    // Добавляем дни следующего месяца для заполнения последней недели
+    const remainingDays = 42 - days.length // 6 недель * 7 дней
+    for (let day = 1; day <= remainingDays; day++) {
+      days.push({
+        day,
+        month: month + 1,
+        year: month === 11 ? year + 1 : year,
+        isCurrentMonth: false
+      })
+    }
+    
+    return days
+  }, [calendarDate])
+
+  const hasTrainingOnDate = (day, month, year) => {
+    const date = new Date(year, month, day)
+    const dateKey = date.toISOString().split('T')[0]
+    return trainingDates.has(dateKey)
+  }
+
+  const goToPreviousMonth = () => {
+    setCalendarDate(new Date(calendarDate.getFullYear(), calendarDate.getMonth() - 1, 1))
+  }
+
+  const goToNextMonth = () => {
+    setCalendarDate(new Date(calendarDate.getFullYear(), calendarDate.getMonth() + 1, 1))
+  }
+
+  const goToToday = () => {
+    setCalendarDate(new Date())
+  }
+
+  const weekDays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс']
+  const monthNames = [
+    'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+    'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
+  ]
+
   return (
     <div className="dashboard">
       {/* Выбор периода */}
@@ -329,16 +424,75 @@ function Dashboard() {
         </select>
       </div>
 
+      {/* Календарь */}
+      <div className="dashboard-chart-card">
+        <h3 className="ios-title">Календарь тренировок</h3>
+        <div className="dashboard-calendar">
+          <div className="dashboard-calendar-header">
+            <button 
+              className="dashboard-calendar-nav-button" 
+              onClick={goToPreviousMonth}
+              aria-label="Предыдущий месяц"
+            >
+              ‹
+            </button>
+            <div className="dashboard-calendar-month-year">
+              <span>{monthNames[calendarDate.getMonth()]} {calendarDate.getFullYear()}</span>
+              <button 
+                className="dashboard-calendar-today-button" 
+                onClick={goToToday}
+              >
+                Сегодня
+              </button>
+            </div>
+            <button 
+              className="dashboard-calendar-nav-button" 
+              onClick={goToNextMonth}
+              aria-label="Следующий месяц"
+            >
+              ›
+            </button>
+          </div>
+          <div className="dashboard-calendar-weekdays">
+            {weekDays.map(day => (
+              <div key={day} className="dashboard-calendar-weekday">{day}</div>
+            ))}
+          </div>
+          <div className="dashboard-calendar-days">
+            {getCalendarDays.map(({ day, month, year, isCurrentMonth }, index) => {
+              const hasTraining = hasTrainingOnDate(day, month, year)
+              const isToday = isCurrentMonth && 
+                day === new Date().getDate() && 
+                month === new Date().getMonth() && 
+                year === new Date().getFullYear()
+              
+              return (
+                <div
+                  key={index}
+                  className={`dashboard-calendar-day ${
+                    !isCurrentMonth ? 'dashboard-calendar-day-other-month' : ''
+                  } ${hasTraining ? 'dashboard-calendar-day-with-training' : ''} ${
+                    isToday ? 'dashboard-calendar-day-today' : ''
+                  }`}
+                >
+                  {day}
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </div>
+
       {/* Общая статистика */}
       <div className="dashboard-stats-grid">
-        <div className="dashboard-stat-card">
+        <Link to="/training-list" className="dashboard-stat-card">
           <div className="dashboard-stat-value">{totalStats.trainings}</div>
           <div className="dashboard-stat-label">Тренировок</div>
-        </div>
-        <div className="dashboard-stat-card">
+        </Link>
+        <Link to="/exercises-list" className="dashboard-stat-card">
           <div className="dashboard-stat-value">{totalStats.exercises}</div>
           <div className="dashboard-stat-label">Упражнений</div>
-        </div>
+        </Link>
         <div className="dashboard-stat-card">
           <div className="dashboard-stat-value">{totalStats.sets}</div>
           <div className="dashboard-stat-label">Подходов</div>

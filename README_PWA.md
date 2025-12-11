@@ -109,3 +109,4 @@ vercel
 - Проверьте в DevTools → Application → Service Workers
 - Убедитесь, что Service Worker зарегистрирован
 
+

@@ -3,7 +3,8 @@ import { useAppSelector, useAppDispatch } from '../store/hooks'
 import { deleteTraining, deleteSet, removeExerciseFromTraining } from '../store/slices/trainingsSlice'
 import AddExerciseToTraining from '../components/AddExerciseToTraining'
 import AddSetModal from '../components/AddSetModal'
-import { useState } from 'react'
+import { useState, useEffect, useMemo } from 'react'
+import { HiOutlineEye, HiOutlineEyeOff } from 'react-icons/hi'
 import '../styles/ios.css'
 
 export default function TrainingDetail() {
@@ -16,8 +17,48 @@ export default function TrainingDetail() {
   const [isAddExerciseModalOpen, setIsAddExerciseModalOpen] = useState(false)
   const [isAddSetModalOpen, setIsAddSetModalOpen] = useState(false)
   const [addingSetToExerciseId, setAddingSetToExerciseId] = useState(null)
+  // Состояние для отслеживания свернутых/развернутых подходов
+  // Формат: { [exerciseId]: { [setId]: boolean } }
+  const [expandedSets, setExpandedSets] = useState({})
+  // Состояние для отслеживания свайпа
+  const [swipedSetId, setSwipedSetId] = useState(null)
+  const [swipeStartX, setSwipeStartX] = useState(null)
+  const [swipeCurrentX, setSwipeCurrentX] = useState(null)
 
   const training = trainings.find(t => t.id === id)
+
+  // Создаем ключ для отслеживания изменений в подходах
+  const setsKey = useMemo(() => {
+    if (!training || !training.exercises) return ''
+    return training.exercises.map(ex => {
+      const sets = ex.sets || []
+      return `${ex.exerciseId}:${sets.length}:${sets.map(s => s.id).join(',')}`
+    }).join('|')
+  }, [training])
+
+  // При загрузке и изменении sets все подходы свернуты
+  useEffect(() => {
+    if (!training || !training.exercises) return
+
+    const newExpandedSets = {}
+    
+    training.exercises.forEach((trainingExercise) => {
+      if (trainingExercise.sets && trainingExercise.sets.length > 0) {
+        const exerciseId = trainingExercise.exerciseId
+        const sets = trainingExercise.sets
+        
+        // Все подходы свернуты по умолчанию
+        sets.forEach((set) => {
+          if (!newExpandedSets[exerciseId]) {
+            newExpandedSets[exerciseId] = {}
+          }
+          newExpandedSets[exerciseId][set.id] = false
+        })
+      }
+    })
+
+    setExpandedSets(newExpandedSets)
+  }, [setsKey, training])
 
   if (!training) {
     return (
@@ -65,9 +106,37 @@ export default function TrainingDetail() {
   }
 
   const handleDeleteSet = (exerciseId, setId) => {
-    if (window.confirm('Удалить этот подход?')) {
-      dispatch(deleteSet({ trainingId: training.id, exerciseId, setId }))
+    dispatch(deleteSet({ trainingId: training.id, exerciseId, setId }))
+    setSwipedSetId(null)
+  }
+
+  const handleSwipeStart = (e, setId) => {
+    const touch = e.touches[0]
+    setSwipeStartX(touch.clientX)
+    setSwipeCurrentX(touch.clientX)
+    setSwipedSetId(setId)
+  }
+
+  const handleSwipeMove = (e) => {
+    if (swipeStartX === null) return
+    const touch = e.touches[0]
+    setSwipeCurrentX(touch.clientX)
+  }
+
+  const handleSwipeEnd = () => {
+    if (swipeStartX === null) return
+    
+    const diff = swipeStartX - swipeCurrentX
+    // Если свайп влево больше 80px, показываем кнопку удаления
+    if (diff > 80) {
+      // Оставляем строку открытой
+    } else {
+      // Возвращаем на место
+      setSwipedSetId(null)
     }
+    
+    setSwipeStartX(null)
+    setSwipeCurrentX(null)
   }
 
   const handleRemoveExercise = (exerciseId) => {
@@ -83,23 +152,53 @@ export default function TrainingDetail() {
     }
   }
 
+  const isSetExpanded = (exerciseId, setId) => {
+    // По умолчанию подход свернут
+    return expandedSets[exerciseId]?.[setId] === true
+  }
+
+  // Проверяем, все ли подходы в упражнении развернуты
+  const areAllSetsExpanded = (exerciseId, sets) => {
+    if (!sets || sets.length === 0) return false
+    return sets.every(set => isSetExpanded(exerciseId, set.id))
+  }
+
+  // Сворачиваем/разворачиваем все подходы в упражнении
+  const toggleAllSets = (exerciseId, sets) => {
+    if (!sets || sets.length === 0) return
+    
+    const allExpanded = areAllSetsExpanded(exerciseId, sets)
+    const newState = {}
+    
+    sets.forEach(set => {
+      if (!newState[exerciseId]) {
+        newState[exerciseId] = {}
+      }
+      // Если все развернуты - сворачиваем все, иначе разворачиваем все
+      newState[exerciseId][set.id] = !allExpanded
+    })
+    
+    setExpandedSets(prev => ({
+      ...prev,
+      ...newState
+    }))
+  }
+
   return (
     <div className="ios-page">
       <div className="ios-header">
         <div className="ios-header-content">
-          <button className="ios-button ios-button-secondary" onClick={() => navigate('/training-list')} style={{ padding: '0.5rem 1rem', fontSize: '0.875rem' }}>
-            ← Назад
+          <button className="ios-button ios-button-secondary" onClick={() => navigate('/training-list')} style={{ padding: '0.4rem 0.6rem', fontSize: '0.75rem' }}>
+            ←
           </button>
-          <h1 style={{ flex: 1, textAlign: 'center', fontSize: '1.25rem' }}>
+          <h1 style={{ flex: 1, textAlign: 'center', fontSize: '0.9rem', fontWeight: 500 }}>
             {training.date && new Date(training.date).toLocaleDateString('ru-RU', {
-              weekday: 'long',
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric'
+              day: 'numeric',
+              month: 'short'
             })}
           </h1>
-          <button className="ios-button ios-button-danger" onClick={handleDeleteTraining} style={{ padding: '0.5rem 1rem', fontSize: '0.875rem' }}>
-            Удалить
+          <button className="ios-button ios-button-danger" onClick={handleDeleteTraining} style={{ padding: '0.4rem 0.6rem', fontSize: '0.75rem' }}>
+            ✕
           </button>
         </div>
       </div>
@@ -110,86 +209,227 @@ export default function TrainingDetail() {
             {training.exercises.map((trainingExercise) => {
               const exerciseType = getExerciseType(trainingExercise.exerciseId)
               return (
-                <div key={trainingExercise.exerciseId} className="ios-card">
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', paddingBottom: '0.75rem', borderBottom: '0.5px solid var(--ios-separator)' }}>
-                    <h2 className="ios-title">{getExerciseName(trainingExercise.exerciseId)}</h2>
+                <div key={trainingExercise.exerciseId} className="ios-card" style={{ padding: '0.75rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem', paddingBottom: '0.5rem', borderBottom: '0.5px solid var(--ios-separator)' }}>
+                    <div 
+                      style={{ 
+                        flex: 1, 
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '0.4rem',
+                        cursor: 'pointer'
+                      }}
+                      onClick={() => {
+                        if (trainingExercise.sets && trainingExercise.sets.length > 0) {
+                          toggleAllSets(trainingExercise.exerciseId, trainingExercise.sets)
+                        }
+                      }}
+                    >
+                      <h2 
+                        className="ios-title" 
+                        style={{ 
+                          fontSize: '0.85rem', 
+                          fontWeight: 500, 
+                          margin: 0
+                        }}
+                      >
+                        {getExerciseName(trainingExercise.exerciseId)}
+                      </h2>
+                      {trainingExercise.sets && trainingExercise.sets.length > 0 && (
+                        <span style={{ display: 'flex', alignItems: 'center', color: '#8e8e93', userSelect: 'none' }}>
+                          {areAllSetsExpanded(trainingExercise.exerciseId, trainingExercise.sets) ? (
+                            <HiOutlineEye size={16} />
+                          ) : (
+                            <HiOutlineEyeOff size={16} />
+                          )}
+                        </span>
+                      )}
+                    </div>
                     <button
                       className="ios-button ios-button-danger"
-                      style={{ padding: '0.5rem', minWidth: 'auto' }}
-                      onClick={() => handleRemoveExercise(trainingExercise.exerciseId)}
-                      title="Удалить упражнение"
+                      style={{ padding: '0.3rem 0.5rem', minWidth: 'auto', fontSize: '0.75rem' }}
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        handleRemoveExercise(trainingExercise.exerciseId)
+                      }}
+                      title="Удалить"
                     >
                       ✕
                     </button>
                   </div>
 
-                  {trainingExercise.sets && trainingExercise.sets.length > 0 ? (
-                    <div className="ios-list" style={{ marginBottom: '1rem', gap: '0.75rem' }}>
-                      {trainingExercise.sets.map((set, index) => (
-                        <div key={set.id} style={{ background: 'var(--ios-background)', borderRadius: '12px', padding: '1rem' }}>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
-                            <span className="ios-metric-label">Подход {index + 1}</span>
-                            <button
-                              className="ios-button ios-button-secondary"
-                              style={{ padding: '0.25rem', minWidth: 'auto', fontSize: '1rem' }}
-                              onClick={() => handleDeleteSet(trainingExercise.exerciseId, set.id)}
-                              title="Удалить подход"
-                            >
-                              🗑️
-                            </button>
-                          </div>
-                          <div className="ios-metrics">
-                            {exerciseType === 'cardio' ? (
-                              <>
-                                {set.distance && (
-                                  <div className="ios-metric">
-                                    <span className="ios-metric-label">Расстояние</span>
-                                    <span className="ios-metric-value">{set.distance} км</span>
+                  {(() => {
+                    const isExpanded = trainingExercise.sets && trainingExercise.sets.length > 0
+                      ? areAllSetsExpanded(trainingExercise.exerciseId, trainingExercise.sets)
+                      : expandedSets[trainingExercise.exerciseId] && Object.values(expandedSets[trainingExercise.exerciseId]).some(v => v === true)
+                    
+                    if (!isExpanded) return null
+                    
+                    if (trainingExercise.sets && trainingExercise.sets.length > 0) {
+                      return (
+                        <div style={{ marginBottom: '0.5rem', overflowX: 'auto' }}>
+                          <div style={{ 
+                            background: 'var(--ios-background)',
+                            borderRadius: '8px',
+                            overflow: 'hidden',
+                            fontSize: '0.75rem'
+                          }}>
+                            {/* Заголовок таблицы */}
+                            <div style={{ 
+                              display: 'flex',
+                              background: 'var(--ios-separator)',
+                              borderBottom: '1px solid var(--ios-separator)',
+                              fontSize: '0.7rem',
+                              fontWeight: 600,
+                              color: 'var(--ios-gray)'
+                            }}>
+                              <div style={{ padding: '0.4rem 0.5rem', flex: '0 0 30px' }}>#</div>
+                              {exerciseType === 'cardio' ? (
+                                <>
+                                  <div style={{ padding: '0.4rem 0.5rem', flex: '1 1 auto' }}>Дист.</div>
+                                  <div style={{ padding: '0.4rem 0.5rem', flex: '1 1 auto' }}>Ккал</div>
+                                  <div style={{ padding: '0.4rem 0.5rem', flex: '1 1 auto' }}>Мин</div>
+                                </>
+                              ) : (
+                                <>
+                                  <div style={{ padding: '0.4rem 0.5rem', flex: '1 1 auto' }}>Повт.</div>
+                                  <div style={{ padding: '0.4rem 0.5rem', flex: '1 1 auto' }}>Вес</div>
+                                </>
+                              )}
+                            </div>
+                            {/* Строки с подходами */}
+                            {trainingExercise.sets.map((set, index) => {
+                              const isSwiped = swipedSetId === set.id
+                              const swipeOffset = isSwiped && swipeStartX !== null && swipeCurrentX !== null
+                                ? Math.max(-80, Math.min(0, swipeCurrentX - swipeStartX))
+                                : isSwiped ? -80 : 0
+                              
+                              return (
+                                <div
+                                  key={set.id}
+                                  style={{
+                                    position: 'relative',
+                                    overflow: 'hidden',
+                                    borderBottom: index < trainingExercise.sets.length - 1 ? '1px solid var(--ios-separator)' : 'none'
+                                  }}
+                                >
+                                  <div
+                                    style={{
+                                      display: 'flex',
+                                      position: 'relative',
+                                      transition: swipeStartX === null ? 'transform 0.3s ease' : 'none',
+                                      transform: `translateX(${swipeOffset}px)`,
+                                      background: 'var(--ios-background)'
+                                    }}
+                                    onTouchStart={(e) => handleSwipeStart(e, set.id)}
+                                    onTouchMove={handleSwipeMove}
+                                    onTouchEnd={handleSwipeEnd}
+                                  >
+                                    <div style={{ 
+                                      display: 'flex', 
+                                      width: '100%',
+                                      minWidth: 0
+                                    }}>
+                                      <div style={{ 
+                                        padding: '0.4rem 0.5rem',
+                                        fontSize: '0.75rem',
+                                        color: 'var(--ios-text)',
+                                        flex: '0 0 30px'
+                                      }}>{index + 1}</div>
+                                      {exerciseType === 'cardio' ? (
+                                        <>
+                                          <div style={{ 
+                                            padding: '0.4rem 0.5rem',
+                                            fontSize: '0.75rem',
+                                            color: 'var(--ios-text)',
+                                            flex: '1 1 auto'
+                                          }}>{set.distance ? `${set.distance}` : '-'}</div>
+                                          <div style={{ 
+                                            padding: '0.4rem 0.5rem',
+                                            fontSize: '0.75rem',
+                                            color: 'var(--ios-text)',
+                                            flex: '1 1 auto'
+                                          }}>{set.calories || '-'}</div>
+                                          <div style={{ 
+                                            padding: '0.4rem 0.5rem',
+                                            fontSize: '0.75rem',
+                                            color: 'var(--ios-text)',
+                                            flex: '1 1 auto'
+                                          }}>{set.duration || '-'}</div>
+                                        </>
+                                      ) : (
+                                        <>
+                                          <div style={{ 
+                                            padding: '0.4rem 0.5rem',
+                                            fontSize: '0.75rem',
+                                            color: 'var(--ios-text)',
+                                            flex: '1 1 auto'
+                                          }}>{set.reps || '-'}</div>
+                                          <div style={{ 
+                                            padding: '0.4rem 0.5rem',
+                                            fontSize: '0.75rem',
+                                            color: 'var(--ios-text)',
+                                            flex: '1 1 auto'
+                                          }}>{set.weight ? `${set.weight}` : '-'}</div>
+                                        </>
+                                      )}
+                                    </div>
+                                    <div style={{
+                                      position: 'absolute',
+                                      right: 0,
+                                      top: 0,
+                                      bottom: 0,
+                                      width: '80px',
+                                      background: '#ff3b30',
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      justifyContent: 'center',
+                                      transform: `translateX(${80 + swipeOffset}px)`,
+                                      transition: swipeStartX === null ? 'transform 0.3s ease' : 'none'
+                                    }}>
+                                      <button
+                                        onClick={() => handleDeleteSet(trainingExercise.exerciseId, set.id)}
+                                        style={{
+                                          background: 'transparent',
+                                          border: 'none',
+                                          color: 'white',
+                                          fontSize: '1rem',
+                                          padding: '0.5rem',
+                                          cursor: 'pointer'
+                                        }}
+                                      >
+                                        🗑️
+                                      </button>
+                                    </div>
                                   </div>
-                                )}
-                                {set.calories && (
-                                  <div className="ios-metric">
-                                    <span className="ios-metric-label">Калории</span>
-                                    <span className="ios-metric-value">{set.calories} ккал</span>
-                                  </div>
-                                )}
-                                {set.duration && (
-                                  <div className="ios-metric">
-                                    <span className="ios-metric-label">Время</span>
-                                    <span className="ios-metric-value">{set.duration} мин</span>
-                                  </div>
-                                )}
-                              </>
-                            ) : (
-                              <>
-                                {set.reps && (
-                                  <div className="ios-metric">
-                                    <span className="ios-metric-label">Повторения</span>
-                                    <span className="ios-metric-value">{set.reps}</span>
-                                  </div>
-                                )}
-                                {set.weight && (
-                                  <div className="ios-metric">
-                                    <span className="ios-metric-label">Вес</span>
-                                    <span className="ios-metric-value">{set.weight} кг</span>
-                                  </div>
-                                )}
-                              </>
-                            )}
+                                </div>
+                              )
+                            })}
                           </div>
                         </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="ios-text-secondary" style={{ textAlign: 'center', padding: '1rem', margin: 0 }}>Нет подходов</p>
-                  )}
+                      )
+                    } else {
+                      return (
+                        <p className="ios-text-secondary" style={{ textAlign: 'center', padding: '0.5rem', margin: 0, fontSize: '0.7rem' }}>Нет подходов</p>
+                      )
+                    }
+                  })()}
 
                   <button
                     className="ios-button ios-button-secondary"
-                    style={{ width: '100%' }}
+                    style={{ 
+                      width: '100%', 
+                      padding: '0.4rem',
+                      fontSize: '0.75rem',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '0.3rem'
+                    }}
                     onClick={() => handleAddSet(trainingExercise.exerciseId)}
                   >
-                    + Добавить подход
+                    <span style={{ fontSize: '1rem' }}>+</span>
+                    <span>Подход</span>
                   </button>
                 </div>
               )

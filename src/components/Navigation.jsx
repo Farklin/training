@@ -55,33 +55,7 @@ function Navigation() {
           </button>
         </div>
         <ul className="nav-sidebar-menu">
-          <li>
-            <Link 
-              to="/" 
-              className={`nav-sidebar-link ${isActive('/')}`}
-              onClick={handleLinkClick}
-            >
-              Главная
-            </Link>
-          </li>
-          <li>
-            <Link 
-              to="/about" 
-              className={`nav-sidebar-link ${isActive('/about')}`}
-              onClick={handleLinkClick}
-            >
-              О нас
-            </Link>
-          </li>
-          <li>
-            <Link 
-              to="/contact" 
-              className={`nav-sidebar-link ${isActive('/contact')}`}
-              onClick={handleLinkClick}
-            >
-              Контакты
-            </Link>
-          </li>
+         
           <li>
             <Link 
               to="/training-list" 
@@ -98,6 +72,15 @@ function Navigation() {
               onClick={handleLinkClick}
             >
               Упражнения
+            </Link>
+          </li>
+          <li>
+            <Link 
+              to="/" 
+              className={`nav-sidebar-link ${isActive('/')}`}
+              onClick={handleLinkClick}
+            >
+              Статистика
             </Link>
           </li>
         </ul>

@@ -4,6 +4,7 @@ import { addExercise, deleteExercise, updateExercise, addCategory, deleteCategor
 import Modal from '../components/Modal'
 import ExerciseForm from '../components/ExerciseForm'
 import CategoryForm from '../components/CategoryForm'
+import { HiOutlinePencil, HiOutlineTrash, HiOutlineHeart, HiOutlineFire } from 'react-icons/hi'
 import '../styles/ios.css'
 
 export default function ExercisesList() {
@@ -88,7 +89,7 @@ export default function ExercisesList() {
     <div className="ios-page">
       <div className="ios-header">
         <div className="ios-header-content">
-          <h1>Упражнения</h1>
+          <h1 style={{ fontSize: '1rem' }}>Упражнения</h1>
           <button
             className="ios-button ios-button-icon ios-button-primary"
             onClick={handleOpenCategoryModal}
@@ -99,12 +100,13 @@ export default function ExercisesList() {
         </div>
       </div>
       <div className="ios-content">
-        <div className="ios-card">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-            <h2 className="ios-title">Категории</h2>
+        <div className="ios-card" style={{ padding: '0.75rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+            <h2 className="ios-title" style={{ fontSize: '0.85rem', fontWeight: 500, margin: 0 }}>Категории</h2>
             <button
               className="ios-button ios-button-secondary"
               onClick={handleOpenCategoryModal}
+              style={{ padding: '0.3rem 0.5rem', fontSize: '0.7rem' }}
             >
               + Добавить
             </button>
@@ -116,29 +118,36 @@ export default function ExercisesList() {
 
           <div className="ios-list">
             {categories.map((category) => (
-              <div key={category.id} className="ios-list-item">
-                <div className="ios-list-item-content">
-                  <h3 className="ios-title">{category.name}</h3>
-                  <span className="ios-badge" style={{ marginTop: '0.5rem', display: 'inline-block' }}>
-                    {category.type === 'cardio' ? '🏃 Кардио' : '💪 Силовые'}
-                  </span>
+              <div key={category.id} className="ios-list-item" style={{ padding: '0.5rem' }}>
+                <div className="ios-list-item-content" style={{ flex: 1 }}>
+                  <h3 className="ios-title" style={{ fontSize: '0.8rem', fontWeight: 500, margin: 0 }}>{category.name}</h3>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', marginTop: '0.25rem' }}>
+                    {category.type === 'cardio' ? (
+                      <HiOutlineHeart size={12} color="#8e8e93" />
+                    ) : (
+                      <HiOutlineFire size={12} color="#8e8e93" />
+                    )}
+                    <span style={{ fontSize: '0.65rem', color: '#8e8e93' }}>
+                      {category.type === 'cardio' ? 'Кардио' : 'Силовые'}
+                    </span>
+                  </div>
                 </div>
-                <div style={{ display: 'flex', gap: '0.5rem' }}>
+                <div style={{ display: 'flex', gap: '0.3rem' }}>
                   <button
                     className="ios-button ios-button-secondary"
-                    style={{ padding: '0.5rem', minWidth: 'auto' }}
+                    style={{ padding: '0.3rem', minWidth: 'auto' }}
                     onClick={() => handleEditCategory(category)}
                     title="Редактировать"
                   >
-                    ✏️
+                    <HiOutlinePencil size={14} />
                   </button>
                   <button
                     className="ios-button ios-button-danger"
-                    style={{ padding: '0.5rem', minWidth: 'auto' }}
+                    style={{ padding: '0.3rem', minWidth: 'auto' }}
                     onClick={() => handleDeleteCategory(category.id)}
                     title="Удалить"
                   >
-                    🗑️
+                    <HiOutlineTrash size={14} />
                   </button>
                 </div>
               </div>
@@ -146,12 +155,13 @@ export default function ExercisesList() {
           </div>
         </div>
 
-        <div className="ios-card">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-            <h2 className="ios-title">Упражнения</h2>
+        <div className="ios-card" style={{ padding: '0.75rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+            <h2 className="ios-title" style={{ fontSize: '0.85rem', fontWeight: 500, margin: 0 }}>Упражнения</h2>
             <button
               className="ios-button ios-button-secondary"
               onClick={handleOpenExerciseModal}
+              style={{ padding: '0.3rem 0.5rem', fontSize: '0.7rem' }}
             >
               + Добавить
             </button>
@@ -166,35 +176,39 @@ export default function ExercisesList() {
 
           {exercisesByCategory.map(({ category, exercises: categoryExercises }) => (
             categoryExercises.length > 0 && (
-              <div key={category.id} style={{ marginBottom: '1.5rem' }}>
-                <h3 className="ios-title" style={{ marginBottom: '1rem', color: 'var(--ios-blue)' }}>
+              <div key={category.id} style={{ marginBottom: '1rem' }}>
+                <h3 className="ios-title" style={{ marginBottom: '0.5rem', fontSize: '0.75rem', color: 'var(--ios-gray)', fontWeight: 600 }}>
                   {category.name} ({categoryExercises.length})
                 </h3>
                 <div className="ios-list">
                   {categoryExercises.map((exercise) => (
-                    <div key={exercise.id} className="ios-list-item">
-                      <div className="ios-list-item-content">
-                        <h4 className="ios-title" style={{ fontSize: '1rem' }}>{exercise.name}</h4>
-                        <span className="ios-badge" style={{ marginTop: '0.5rem', display: 'inline-block' }}>
-                          {getCategoryType(exercise.categoryId) === 'cardio' ? '🏃' : '💪'}
-                        </span>
+                    <div key={exercise.id} className="ios-list-item" style={{ padding: '0.5rem' }}>
+                      <div className="ios-list-item-content" style={{ flex: 1 }}>
+                        <h4 className="ios-title" style={{ fontSize: '0.8rem', fontWeight: 500, margin: 0 }}>{exercise.name}</h4>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', marginTop: '0.25rem' }}>
+                          {getCategoryType(exercise.categoryId) === 'cardio' ? (
+                            <HiOutlineHeart size={12} color="#8e8e93" />
+                          ) : (
+                            <HiOutlineFire size={12} color="#8e8e93" />
+                          )}
+                        </div>
                       </div>
-                      <div style={{ display: 'flex', gap: '0.5rem' }}>
+                      <div style={{ display: 'flex', gap: '0.3rem' }}>
                         <button
                           className="ios-button ios-button-secondary"
-                          style={{ padding: '0.5rem', minWidth: 'auto' }}
+                          style={{ padding: '0.3rem', minWidth: 'auto' }}
                           onClick={() => handleEditExercise(exercise)}
                           title="Редактировать"
                         >
-                          ✏️
+                          <HiOutlinePencil size={14} />
                         </button>
                         <button
                           className="ios-button ios-button-danger"
-                          style={{ padding: '0.5rem', minWidth: 'auto' }}
+                          style={{ padding: '0.3rem', minWidth: 'auto' }}
                           onClick={() => handleDeleteExercise(exercise.id)}
                           title="Удалить"
                         >
-                          🗑️
+                          <HiOutlineTrash size={14} />
                         </button>
                       </div>
                     </div>
