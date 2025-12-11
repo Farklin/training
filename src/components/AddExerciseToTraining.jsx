@@ -110,7 +110,7 @@ function AddExerciseToTraining({ trainingId, isOpen, onClose }) {
                 className="ios-title" 
                 style={{ 
                   marginBottom: '0.75rem', 
-                  fontSize: '0.875rem',
+                  fontSize: 'var(--ios-font-size-base)',
                   fontWeight: 600,
                   color: 'var(--ios-gray)',
                   textTransform: 'uppercase',
@@ -134,7 +134,7 @@ function AddExerciseToTraining({ trainingId, isOpen, onClose }) {
                     }}
                   >
                     <div className="ios-list-item-content">
-                      <h4 className="ios-title" style={{ fontSize: '1rem', margin: 0 }}>
+                      <h4 className="ios-title" style={{ fontSize: 'var(--ios-font-size-base)', margin: 0 }}>
                         {exercise.name}
                       </h4>
                       <span className="ios-badge" style={{ marginTop: '0.25rem', display: 'inline-block' }}>

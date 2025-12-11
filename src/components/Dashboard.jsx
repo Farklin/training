@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react'
 import { useAppSelector } from '../store/hooks'
+import { useNavigate } from 'react-router-dom'
 import {
   LineChart,
   Line,
@@ -22,6 +23,7 @@ import { Link } from 'react-router-dom'
 
 
 function Dashboard() {
+  const navigate = useNavigate()
   const { trainings } = useAppSelector((state) => state.trainings)
   const { exercises, categories } = useAppSelector((state) => state.exercises)
   
@@ -513,11 +515,11 @@ function Dashboard() {
               <XAxis 
                 dataKey="date" 
                 stroke="#8E8E93"
-                style={{ fontSize: '0.75rem' }}
+                style={{ fontSize: 'var(--ios-font-size-small)' }}
               />
               <YAxis 
                 stroke="#8E8E93"
-                style={{ fontSize: '0.75rem' }}
+                style={{ fontSize: 'var(--ios-font-size-small)' }}
               />
               <Tooltip 
                 contentStyle={{ 
@@ -552,11 +554,11 @@ function Dashboard() {
               <XAxis 
                 dataKey="name" 
                 stroke="#8E8E93"
-                style={{ fontSize: '0.75rem' }}
+                style={{ fontSize: 'var(--ios-font-size-small)' }}
               />
               <YAxis 
                 stroke="#8E8E93"
-                style={{ fontSize: '0.75rem' }}
+                style={{ fontSize: 'var(--ios-font-size-small)' }}
               />
               <Tooltip 
                 contentStyle={{ 
@@ -587,11 +589,11 @@ function Dashboard() {
               <XAxis 
                 dataKey="date" 
                 stroke="#8E8E93"
-                style={{ fontSize: '0.75rem' }}
+                style={{ fontSize: 'var(--ios-font-size-small)' }}
               />
               <YAxis 
                 stroke="#8E8E93"
-                style={{ fontSize: '0.75rem' }}
+                style={{ fontSize: 'var(--ios-font-size-small)' }}
               />
               <Tooltip 
                 contentStyle={{ 
@@ -668,14 +670,14 @@ function Dashboard() {
               <YAxis 
                 yAxisId="left"
                 stroke="#8E8E93"
-                style={{ fontSize: '0.75rem' }}
+                style={{ fontSize: 'var(--ios-font-size-small)' }}
                 label={{ value: 'Расстояние (км)', angle: -90, position: 'insideLeft' }}
               />
               <YAxis 
                 yAxisId="right"
                 orientation="right"
                 stroke="#8E8E93"
-                style={{ fontSize: '0.75rem' }}
+                style={{ fontSize: 'var(--ios-font-size-small)' }}
                 label={{ value: 'Калории / Время', angle: 90, position: 'insideRight' }}
               />
               <Tooltip 
@@ -743,14 +745,14 @@ function Dashboard() {
               <YAxis 
                 yAxisId="left"
                 stroke="#8E8E93"
-                style={{ fontSize: '0.75rem' }}
+                style={{ fontSize: 'var(--ios-font-size-small)' }}
                 label={{ value: 'Вес (кг)', angle: -90, position: 'insideLeft' }}
               />
               <YAxis 
                 yAxisId="right"
                 orientation="right"
                 stroke="#8E8E93"
-                style={{ fontSize: '0.75rem' }}
+                style={{ fontSize: 'var(--ios-font-size-small)' }}
                 label={{ value: 'Повторения', angle: 90, position: 'insideRight' }}
               />
               <Tooltip 

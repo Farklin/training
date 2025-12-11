@@ -102,7 +102,7 @@ export default function ExercisesList() {
       <div className="ios-content">
         <div className="ios-card" style={{ padding: '0.75rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-            <h2 className="ios-title" style={{ fontSize: '0.85rem', fontWeight: 500, margin: 0 }}>Категории</h2>
+            <h2 className="ios-title" style={{ fontSize: 'var(--ios-font-size-base)', fontWeight: 500, margin: 0 }}>Категории</h2>
             <button
               className="ios-button ios-button-secondary"
               onClick={handleOpenCategoryModal}
@@ -120,14 +120,14 @@ export default function ExercisesList() {
             {categories.map((category) => (
               <div key={category.id} className="ios-list-item" style={{ padding: '0.5rem' }}>
                 <div className="ios-list-item-content" style={{ flex: 1 }}>
-                  <h3 className="ios-title" style={{ fontSize: '0.8rem', fontWeight: 500, margin: 0 }}>{category.name}</h3>
+                  <h3 className="ios-title" style={{ fontSize: 'var(--ios-font-size-base)', fontWeight: 500, margin: 0 }}>{category.name}</h3>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', marginTop: '0.25rem' }}>
                     {category.type === 'cardio' ? (
                       <HiOutlineHeart size={12} color="#8e8e93" />
                     ) : (
                       <HiOutlineFire size={12} color="#8e8e93" />
                     )}
-                    <span style={{ fontSize: '0.65rem', color: '#8e8e93' }}>
+                    <span style={{ fontSize: 'var(--ios-font-size-xsmall)', color: '#8e8e93' }}>
                       {category.type === 'cardio' ? 'Кардио' : 'Силовые'}
                     </span>
                   </div>
@@ -157,7 +157,7 @@ export default function ExercisesList() {
 
         <div className="ios-card" style={{ padding: '0.75rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-            <h2 className="ios-title" style={{ fontSize: '0.85rem', fontWeight: 500, margin: 0 }}>Упражнения</h2>
+            <h2 className="ios-title" style={{ fontSize: 'var(--ios-font-size-base)', fontWeight: 500, margin: 0 }}>Упражнения</h2>
             <button
               className="ios-button ios-button-secondary"
               onClick={handleOpenExerciseModal}
@@ -177,14 +177,14 @@ export default function ExercisesList() {
           {exercisesByCategory.map(({ category, exercises: categoryExercises }) => (
             categoryExercises.length > 0 && (
               <div key={category.id} style={{ marginBottom: '1rem' }}>
-                <h3 className="ios-title" style={{ marginBottom: '0.5rem', fontSize: '0.75rem', color: 'var(--ios-gray)', fontWeight: 600 }}>
+                <h3 className="ios-title" style={{ marginBottom: '0.5rem', fontSize: 'var(--ios-font-size-base)', color: 'var(--ios-gray)', fontWeight: 600 }}>
                   {category.name} ({categoryExercises.length})
                 </h3>
                 <div className="ios-list">
                   {categoryExercises.map((exercise) => (
                     <div key={exercise.id} className="ios-list-item" style={{ padding: '0.5rem' }}>
                       <div className="ios-list-item-content" style={{ flex: 1 }}>
-                        <h4 className="ios-title" style={{ fontSize: '0.8rem', fontWeight: 500, margin: 0 }}>{exercise.name}</h4>
+                        <h4 className="ios-title" style={{ fontSize: 'var(--ios-font-size-base)', fontWeight: 500, margin: 0 }}>{exercise.name}</h4>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', marginTop: '0.25rem' }}>
                           {getCategoryType(exercise.categoryId) === 'cardio' ? (
                             <HiOutlineHeart size={12} color="#8e8e93" />

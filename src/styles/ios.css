@@ -15,6 +15,13 @@
   --ios-white: #FFFFFF;
   --ios-black: #000000;
   --ios-separator: rgba(0, 0, 0, 0.1);
+  
+  /* Размеры шрифтов */
+  --ios-font-size-base: 0.85rem; /* Основной размер для тренировок и категорий */
+  --ios-font-size-small: 0.7rem; /* Малый текст */
+  --ios-font-size-medium: 0.875rem; /* Средний текст */
+  --ios-font-size-large: 1rem; /* Большой текст */
+  --ios-font-size-xsmall: 0.65rem; /* Очень малый текст */
 }
 
 /* Базовые стили страниц */
@@ -176,20 +183,20 @@
 }
 
 .ios-subtitle {
-  font-size: 0.875rem;
+  font-size: var(--ios-font-size-medium);
   color: var(--ios-gray);
   margin: 0;
 }
 
 .ios-text {
-  font-size: 1rem;
+  font-size: var(--ios-font-size-large);
   color: var(--ios-black);
   line-height: 1.5;
   margin: 0;
 }
 
 .ios-text-secondary {
-  font-size: 0.875rem;
+  font-size: var(--ios-font-size-medium);
   color: var(--ios-gray);
 }
 
@@ -202,11 +209,11 @@
 
 .ios-empty-state p {
   margin: 0.5rem 0;
-  font-size: 1rem;
+  font-size: var(--ios-font-size-large);
 }
 
 .ios-empty-state-subtitle {
-  font-size: 0.875rem !important;
+  font-size: var(--ios-font-size-medium) !important;
 }
 
 /* Разделители */
@@ -252,7 +259,7 @@
 }
 
 .ios-form-label {
-  font-size: 0.875rem;
+  font-size: var(--ios-font-size-medium);
   font-weight: 600;
   color: var(--ios-black);
   text-transform: uppercase;
@@ -265,7 +272,7 @@
   padding: 0.875rem;
   border: none;
   border-radius: 12px;
-  font-size: 1rem;
+  font-size: var(--ios-font-size-large);
   font-family: inherit;
   background: var(--ios-gray-lighter);
   color: var(--ios-black);
@@ -299,7 +306,7 @@
 }
 
 .ios-metric-label {
-  font-size: 0.75rem;
+  font-size: var(--ios-font-size-small);
   color: var(--ios-gray);
   font-weight: 500;
   text-transform: uppercase;
@@ -318,7 +325,7 @@
   align-items: center;
   padding: 0.25rem 0.75rem;
   border-radius: 12px;
-  font-size: 0.75rem;
+  font-size: var(--ios-font-size-small);
   font-weight: 600;
   background: var(--ios-gray-lighter);
   color: var(--ios-black);

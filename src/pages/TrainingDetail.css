@@ -132,7 +132,7 @@
 }
 
 .set-number {
-  font-size: 0.875rem;
+  font-size: var(--ios-font-size-medium);
   font-weight: 600;
   color: #8E8E93;
   text-transform: uppercase;
@@ -166,7 +166,7 @@
 }
 
 .metric-label {
-  font-size: 0.75rem;
+  font-size: var(--ios-font-size-small);
   color: #8E8E93;
   font-weight: 500;
   text-transform: uppercase;
@@ -182,7 +182,7 @@
 .no-sets {
   text-align: center;
   color: #8E8E93;
-  font-size: 0.875rem;
+  font-size: var(--ios-font-size-medium);
   padding: 1rem;
   margin: 0;
 }
@@ -194,7 +194,7 @@
   border: 1px dashed #8E8E93;
   border-radius: 12px;
   color: #007AFF;
-  font-size: 0.9375rem;
+  font-size: var(--ios-font-size-base);
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s;

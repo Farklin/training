@@ -96,7 +96,7 @@
 
 .training-exercises-count {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: var(--ios-font-size-medium);
   color: #8E8E93;
 }
 
@@ -118,7 +118,7 @@
 }
 
 .empty-subtitle {
-  font-size: 0.875rem !important;
+  font-size: var(--ios-font-size-medium) !important;
 }
 
 .error-message {
@@ -127,14 +127,14 @@
   padding: 1rem;
   border-radius: 12px;
   margin-bottom: 1rem;
-  font-size: 0.875rem;
+  font-size: var(--ios-font-size-medium);
 }
 
 .loading {
   text-align: center;
   padding: 2rem;
   color: #8E8E93;
-  font-size: 0.875rem;
+  font-size: var(--ios-font-size-medium);
 }
 
 @media (max-width: 768px) {

@@ -228,7 +228,7 @@ export default function TrainingDetail() {
                       <h2 
                         className="ios-title" 
                         style={{ 
-                          fontSize: '0.85rem', 
+                          fontSize: 'var(--ios-font-size-base)', 
                           fontWeight: 500, 
                           margin: 0
                         }}
@@ -272,14 +272,14 @@ export default function TrainingDetail() {
                             background: 'var(--ios-background)',
                             borderRadius: '8px',
                             overflow: 'hidden',
-                            fontSize: '0.75rem'
+                            fontSize: 'var(--ios-font-size-small)'
                           }}>
                             {/* Заголовок таблицы */}
                             <div style={{ 
                               display: 'flex',
                               background: 'var(--ios-separator)',
                               borderBottom: '1px solid var(--ios-separator)',
-                              fontSize: '0.7rem',
+                              fontSize: 'var(--ios-font-size-small)',
                               fontWeight: 600,
                               color: 'var(--ios-gray)'
                             }}>
@@ -332,7 +332,7 @@ export default function TrainingDetail() {
                                     }}>
                                       <div style={{ 
                                         padding: '0.4rem 0.5rem',
-                                        fontSize: '0.75rem',
+                                        fontSize: 'var(--ios-font-size-small)',
                                         color: 'var(--ios-text)',
                                         flex: '0 0 30px'
                                       }}>{index + 1}</div>
@@ -340,19 +340,19 @@ export default function TrainingDetail() {
                                         <>
                                           <div style={{ 
                                             padding: '0.4rem 0.5rem',
-                                            fontSize: '0.75rem',
+                                            fontSize: 'var(--ios-font-size-small)',
                                             color: 'var(--ios-text)',
                                             flex: '1 1 auto'
                                           }}>{set.distance ? `${set.distance}` : '-'}</div>
                                           <div style={{ 
                                             padding: '0.4rem 0.5rem',
-                                            fontSize: '0.75rem',
+                                            fontSize: 'var(--ios-font-size-small)',
                                             color: 'var(--ios-text)',
                                             flex: '1 1 auto'
                                           }}>{set.calories || '-'}</div>
                                           <div style={{ 
                                             padding: '0.4rem 0.5rem',
-                                            fontSize: '0.75rem',
+                                            fontSize: 'var(--ios-font-size-small)',
                                             color: 'var(--ios-text)',
                                             flex: '1 1 auto'
                                           }}>{set.duration || '-'}</div>
@@ -361,13 +361,13 @@ export default function TrainingDetail() {
                                         <>
                                           <div style={{ 
                                             padding: '0.4rem 0.5rem',
-                                            fontSize: '0.75rem',
+                                            fontSize: 'var(--ios-font-size-small)',
                                             color: 'var(--ios-text)',
                                             flex: '1 1 auto'
                                           }}>{set.reps || '-'}</div>
                                           <div style={{ 
                                             padding: '0.4rem 0.5rem',
-                                            fontSize: '0.75rem',
+                                            fontSize: 'var(--ios-font-size-small)',
                                             color: 'var(--ios-text)',
                                             flex: '1 1 auto'
                                           }}>{set.weight ? `${set.weight}` : '-'}</div>
@@ -410,7 +410,7 @@ export default function TrainingDetail() {
                       )
                     } else {
                       return (
-                        <p className="ios-text-secondary" style={{ textAlign: 'center', padding: '0.5rem', margin: 0, fontSize: '0.7rem' }}>Нет подходов</p>
+                        <p className="ios-text-secondary" style={{ textAlign: 'center', padding: '0.5rem', margin: 0, fontSize: 'var(--ios-font-size-small)' }}>Нет подходов</p>
                       )
                     }
                   })()}
@@ -420,7 +420,7 @@ export default function TrainingDetail() {
                     style={{ 
                       width: '100%', 
                       padding: '0.4rem',
-                      fontSize: '0.75rem',
+                      fontSize: 'var(--ios-font-size-small)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',

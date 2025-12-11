@@ -282,10 +282,10 @@ export default function ImportExport() {
           </div>
           {autoBackupEnabled && lastBackupInfo && (
             <div className="import-export-backup-info">
-              <p className="ios-subtitle" style={{ marginTop: '1rem', fontSize: '0.875rem' }}>
+              <p className="ios-subtitle" style={{ marginTop: '1rem', fontSize: 'var(--ios-font-size-medium)' }}>
                 Последний бэкап: {lastBackupInfo.date.toLocaleString('ru-RU')}
               </p>
-              <p className="ios-subtitle" style={{ fontSize: '0.875rem' }}>
+              <p className="ios-subtitle" style={{ fontSize: 'var(--ios-font-size-medium)' }}>
                 Содержит: {lastBackupInfo.trainingsCount} тренировок, {lastBackupInfo.exercisesCount} упражнений, {lastBackupInfo.categoriesCount} категорий
               </p>
               <button
@@ -301,7 +301,7 @@ export default function ImportExport() {
 
         {/* Предупреждение */}
         <div className="ios-card" style={{ background: '#FFF3CD', border: '1px solid #FFC107' }}>
-          <p className="ios-subtitle" style={{ color: '#856404', fontSize: '0.875rem', margin: 0 }}>
+          <p className="ios-subtitle" style={{ color: '#856404', fontSize: 'var(--ios-font-size-medium)', margin: 0 }}>
             ⚠️ Рекомендуется регулярно экспортировать данные для надежного хранения. 
             Автобэкап хранится только в браузере и может быть удален при очистке данных браузера.
           </p>

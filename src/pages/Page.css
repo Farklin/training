@@ -660,13 +660,13 @@
 }
 
 .import-export-stat-label {
-  font-size: 0.875rem;
+  font-size: var(--ios-font-size-medium);
   color: var(--ios-gray, #8E8E93);
   font-weight: 500;
 }
 
 .import-export-stat-value {
-  font-size: 1rem;
+  font-size: var(--ios-font-size-large);
   font-weight: 600;
   color: var(--ios-blue, #007AFF);
 }
@@ -679,7 +679,7 @@
 }
 
 .import-export-toggle-label {
-  font-size: 0.875rem;
+  font-size: var(--ios-font-size-medium);
   color: var(--ios-label, #000000);
   font-weight: 500;
 }
