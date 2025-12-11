@@ -315,18 +315,41 @@ function Dashboard() {
     }
   }, [filteredTrainings])
 
+  // Функция для нормализации даты к формату YYYY-MM-DD (локальное время)
+  const normalizeDate = (date) => {
+    // Если дата уже в формате YYYY-MM-DD, возвращаем как есть
+    if (typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      return date
+    }
+    
+    // Иначе парсим как локальную дату
+    const d = new Date(date)
+    // Используем локальные методы для избежания проблем с часовыми поясами
+    const year = d.getFullYear()
+    const month = String(d.getMonth() + 1).padStart(2, '0')
+    const day = String(d.getDate()).padStart(2, '0')
+    return `${year}-${month}-${day}`
+  }
+
   // Получаем все даты с тренировками для календаря
   const trainingDates = useMemo(() => {
     const datesSet = new Set()
     trainings.forEach(training => {
       if (training.date) {
-        const date = new Date(training.date)
-        const dateKey = date.toISOString().split('T')[0] // YYYY-MM-DD
+        const dateKey = normalizeDate(training.date)
         datesSet.add(dateKey)
       }
     })
     return datesSet
   }, [trainings])
+
+  // Функция для нормализации даты из компонентов календаря (year, month, day)
+  const normalizeCalendarDate = (day, month, year) => {
+    const yearStr = String(year)
+    const monthStr = String(month + 1).padStart(2, '0')
+    const dayStr = String(day).padStart(2, '0')
+    return `${yearStr}-${monthStr}-${dayStr}`
+  }
 
   // Функции для работы с календарем
   const getCalendarDays = useMemo(() => {
@@ -385,21 +408,18 @@ function Dashboard() {
   }, [calendarDate])
 
   const hasTrainingOnDate = (day, month, year) => {
-    const date = new Date(year, month, day)
-    const dateKey = date.toISOString().split('T')[0]
+    const dateKey = normalizeCalendarDate(day, month, year)
     return trainingDates.has(dateKey)
   }
 
   // Получить тренировку по дате (возвращает последнюю тренировку в этот день)
   const getTrainingByDate = (day, month, year) => {
-    const date = new Date(year, month, day)
-    const dateKey = date.toISOString().split('T')[0]
+    const dateKey = normalizeCalendarDate(day, month, year)
     
     // Находим все тренировки в этот день
     const trainingsOnDate = trainings.filter(training => {
       if (!training.date) return false
-      const trainingDate = new Date(training.date)
-      const trainingDateKey = trainingDate.toISOString().split('T')[0]
+      const trainingDateKey = normalizeDate(training.date)
       return trainingDateKey === dateKey
     })
     
