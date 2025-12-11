@@ -83,6 +83,15 @@ function Navigation() {
               Статистика
             </Link>
           </li>
+          <li>
+            <Link 
+              to="/import-export" 
+              className={`nav-sidebar-link ${isActive('/import-export')}`}
+              onClick={handleLinkClick}
+            >
+              Импорт/Экспорт
+            </Link>
+          </li>
         </ul>
       </div>
     </>

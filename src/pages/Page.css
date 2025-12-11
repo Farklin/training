@@ -638,3 +638,55 @@
   }
 }
 
+/* Импорт/Экспорт */
+.import-export-stats {
+  background: var(--ios-white, #ffffff);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.import-export-stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--ios-separator, #E5E5EA);
+}
+
+.import-export-stat-item:last-child {
+  border-bottom: none;
+}
+
+.import-export-stat-label {
+  font-size: 0.875rem;
+  color: var(--ios-gray, #8E8E93);
+  font-weight: 500;
+}
+
+.import-export-stat-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ios-blue, #007AFF);
+}
+
+.import-export-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.import-export-toggle-label {
+  font-size: 0.875rem;
+  color: var(--ios-label, #000000);
+  font-weight: 500;
+}
+
+.import-export-backup-info {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ios-separator, #E5E5EA);
+}
+
